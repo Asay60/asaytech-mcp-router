@@ -1,0 +1,48 @@
+{
+  "handbook": [
+    {
+      "id": "doc-01",
+      "title": "Delivery procedure",
+      "text": "Synthetic orders are delivered within three demo days."
+    },
+    {
+      "id": "doc-02",
+      "title": "Returns",
+      "text": "Demo returns are reviewed manually."
+    }
+  ],
+  "archive": [
+    {
+      "id": "arch-01",
+      "title": "Delivery history",
+      "text": "Fictional delivery notes."
+    }
+  ],
+  "repository": [
+    {
+      "id": "issue-7",
+      "title": "Preview fails on sample file",
+      "state": "open",
+      "body": "Synthetic repository issue."
+    }
+  ],
+  "support": [
+    {
+      "id": "policy-01",
+      "topic": "refund",
+      "text": "Sample requests require human review."
+    }
+  ],
+  "operations": [
+    {
+      "id": "sku-01",
+      "category": "office",
+      "stock": 9
+    },
+    {
+      "id": "sku-02",
+      "category": "warehouse",
+      "stock": 3
+    }
+  ]
+}

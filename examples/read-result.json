@@ -1,0 +1,127 @@
+{
+  "mode": "simulation_only",
+  "plan": {
+    "mode": "simulation_only",
+    "plan_id": "63c9f77a742f0958c53d1bba05436884bfe35b52fa9e4af93ad0fd77d264093d",
+    "status": "mock_ready",
+    "steps": [
+      {
+        "capability": "docs.search",
+        "effect": "read",
+        "id": "docs",
+        "provider": "handbook::search",
+        "reason": "explicit_read_binding",
+        "role": "researcher",
+        "status": "mock_ready",
+        "trace": [
+          {
+            "priority": 10,
+            "provider": "handbook::search",
+            "reason": "eligible"
+          },
+          {
+            "priority": 20,
+            "provider": "archive::search",
+            "reason": "eligible"
+          }
+        ]
+      },
+      {
+        "capability": "repo.read_issue",
+        "effect": "read",
+        "id": "issue",
+        "provider": "repository::get_issue",
+        "reason": "explicit_read_binding",
+        "role": "repository_reviewer",
+        "status": "mock_ready",
+        "trace": [
+          {
+            "priority": 10,
+            "provider": "repository::get_issue",
+            "reason": "eligible"
+          }
+        ]
+      },
+      {
+        "capability": "support.lookup_policy",
+        "effect": "read",
+        "id": "support",
+        "provider": "support::lookup_policy",
+        "reason": "explicit_read_binding",
+        "role": "support_analyst",
+        "status": "mock_ready",
+        "trace": [
+          {
+            "priority": 10,
+            "provider": "support::lookup_policy",
+            "reason": "eligible"
+          }
+        ]
+      },
+      {
+        "capability": "ops.list_inventory",
+        "effect": "read",
+        "id": "inventory",
+        "provider": "operations::list_inventory",
+        "reason": "explicit_read_binding",
+        "role": "operations_planner",
+        "status": "mock_ready",
+        "trace": [
+          {
+            "priority": 10,
+            "provider": "operations::list_inventory",
+            "reason": "eligible"
+          }
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "docs",
+      "provider": "handbook::search",
+      "value": [
+        {
+          "id": "doc-01",
+          "text": "Synthetic orders are delivered within three demo days.",
+          "title": "Delivery procedure"
+        }
+      ]
+    },
+    {
+      "id": "issue",
+      "provider": "repository::get_issue",
+      "value": [
+        {
+          "body": "Synthetic repository issue.",
+          "id": "issue-7",
+          "state": "open",
+          "title": "Preview fails on sample file"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "provider": "support::lookup_policy",
+      "value": [
+        {
+          "id": "policy-01",
+          "text": "Sample requests require human review.",
+          "topic": "refund"
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "provider": "operations::list_inventory",
+      "value": [
+        {
+          "category": "office",
+          "id": "sku-01",
+          "stock": 9
+        }
+      ]
+    }
+  ],
+  "status": "completed_mock"
+}

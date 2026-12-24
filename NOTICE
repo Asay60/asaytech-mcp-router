@@ -1,0 +1,13 @@
+ASAYTECH Multi-MCP Router
+Copyright 2026 ASAYTECH
+Licensed under the Apache License, Version 2.0.
+
+Design inspiration:
+Awesome LLM Apps, maintained by Shubham Saboo and contributors
+https://github.com/Shubhamsaboo/awesome-llm-apps
+Reference commit: 4e7cb56c5d241f000c744a4cbb7246666c8b5f09
+Reference directory: mcp_ai_agents/multi_mcp_agent_router
+Upstream license: Apache-2.0
+Upstream acknowledges cadre-ai/Agent Forge (https://github.com/WeberG619/cadre-ai).
+Implementation, fixtures and tests here are independent and new.
+No upstream endorsement or affiliation is claimed.

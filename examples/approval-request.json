@@ -1,0 +1,18 @@
+{
+  "steps": [
+    {
+      "id": "docs",
+      "capability": "docs.search",
+      "arguments": {
+        "query": "delivery"
+      }
+    },
+    {
+      "id": "ticket",
+      "capability": "ops.create_ticket",
+      "arguments": {
+        "title": "Synthetic follow-up ticket"
+      }
+    }
+  ]
+}

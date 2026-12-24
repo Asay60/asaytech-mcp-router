@@ -1,0 +1,49 @@
+{
+  "mode": "simulation_only",
+  "plan": {
+    "mode": "simulation_only",
+    "plan_id": "f42416a6e7ec4073814f4e0b46ce8a1f65c1ecae01681a736b519b4f942a4330",
+    "status": "approval_required",
+    "steps": [
+      {
+        "capability": "docs.search",
+        "effect": "read",
+        "id": "docs",
+        "provider": "handbook::search",
+        "reason": "explicit_read_binding",
+        "role": "researcher",
+        "status": "mock_ready",
+        "trace": [
+          {
+            "priority": 10,
+            "provider": "handbook::search",
+            "reason": "eligible"
+          },
+          {
+            "priority": 20,
+            "provider": "archive::search",
+            "reason": "eligible"
+          }
+        ]
+      },
+      {
+        "capability": "ops.create_ticket",
+        "effect": "external_action",
+        "id": "ticket",
+        "provider": "operations::create_ticket",
+        "reason": "external_action_never_runs_in_demo",
+        "role": "operations_planner",
+        "status": "approval_required",
+        "trace": [
+          {
+            "priority": 10,
+            "provider": "operations::create_ticket",
+            "reason": "eligible"
+          }
+        ]
+      }
+    ]
+  },
+  "results": [],
+  "status": "approval_required"
+}

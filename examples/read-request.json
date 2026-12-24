@@ -1,0 +1,32 @@
+{
+  "steps": [
+    {
+      "id": "docs",
+      "capability": "docs.search",
+      "arguments": {
+        "query": "delivery"
+      }
+    },
+    {
+      "id": "issue",
+      "capability": "repo.read_issue",
+      "arguments": {
+        "issue_id": "issue-7"
+      }
+    },
+    {
+      "id": "support",
+      "capability": "support.lookup_policy",
+      "arguments": {
+        "topic": "refund"
+      }
+    },
+    {
+      "id": "inventory",
+      "capability": "ops.list_inventory",
+      "arguments": {
+        "category": "office"
+      }
+    }
+  ]
+}

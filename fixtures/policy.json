@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "roles": {
+    "researcher": {
+      "terms": [
+        "documentation",
+        "research",
+        "araştırma",
+        "belge",
+        "dokümantasyon"
+      ]
+    },
+    "repository_reviewer": {
+      "terms": [
+        "repository",
+        "code review",
+        "pull request",
+        "depo",
+        "kod incelemesi",
+        "kod"
+      ]
+    },
+    "support_analyst": {
+      "terms": [
+        "policy",
+        "refund",
+        "müşteri desteği",
+        "iade",
+        "politika"
+      ]
+    },
+    "operations_planner": {
+      "terms": [
+        "inventory",
+        "ticket",
+        "stok",
+        "bilet",
+        "talep"
+      ]
+    }
+  },
+  "capabilities": {
+    "docs.search": {
+      "role": "researcher",
+      "effect": "read",
+      "allow_mock_read": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "bindings": [
+        {
+          "server": "handbook",
+          "tool": "search",
+          "priority": 10
+        },
+        {
+          "server": "archive",
+          "tool": "search",
+          "priority": 20
+        }
+      ]
+    },
+    "repo.read_issue": {
+      "role": "repository_reviewer",
+      "effect": "read",
+      "allow_mock_read": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "issue_id"
+        ],
+        "additionalProperties": false
+      },
+      "bindings": [
+        {
+          "server": "repository",
+          "tool": "get_issue",
+          "priority": 10
+        }
+      ]
+    },
+    "support.lookup_policy": {
+      "role": "support_analyst",
+      "effect": "read",
+      "allow_mock_read": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "bindings": [
+        {
+          "server": "support",
+          "tool": "lookup_policy",
+          "priority": 10
+        }
+      ]
+    },
+    "ops.list_inventory": {
+      "role": "operations_planner",
+      "effect": "read",
+      "allow_mock_read": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "bindings": [
+        {
+          "server": "operations",
+          "tool": "list_inventory",
+          "priority": 10
+        }
+      ]
+    },
+    "ops.create_ticket": {
+      "role": "operations_planner",
+      "effect": "external_action",
+      "allow_mock_read": false,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "bindings": [
+        {
+          "server": "operations",
+          "tool": "create_ticket",
+          "priority": 10
+        }
+      ]
+    }
+  }
+}
