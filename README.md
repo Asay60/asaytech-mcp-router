@@ -45,7 +45,21 @@ python -X utf8 -m unittest discover -s tests -v
 
 Read example: four fixture results, exit 0. Approval-required example: zero results, exit 2. Actual local outputs: [read](examples/read-result.json), [blocked](examples/blocked-result.json).
 
-Explicit request example:
+## v0.2 offline demo and JSON audit
+
+```sh
+python -X utf8 router.py demo
+python -X utf8 router.py audit examples/read-request.json --output read-audit.json
+python -X utf8 router.py audit examples/approval-request.json --output blocked-audit.json
+```
+
+With the bundled fixtures, `demo` prints both summaries and exits 0 when the read batch returns `completed_mock` and the mixed batch returns `approval_required`. The individual `audit` commands use the same checks as `run` and exit 0 and 2 respectively. Step statuses describe planning. Even the `mock_ready` read in the blocked batch never runs.
+
+Omit `--output` for stdout only. The option also creates a new local UTF-8 JSON file, including for blocked decisions. Use fresh paths on repeat runs. Existing files and invalid input cause exit 2 with `invalid_input` on stderr.
+
+Each summary contains the batch status, any execution failure reason, simulation mode, plan fingerprint (`plan_id`) and ordered step IDs, capabilities, statuses, selected providers (`server::tool` or `null`) and reasons. Audits omit raw arguments, results and candidate traces. Keep identifiers synthetic. Fingerprints can link repeated inputs and cover the request, policy and indexed catalog only. They grant no approval.
+
+## Explicit request and statuses
 
 ```json
 {
@@ -81,7 +95,7 @@ Supported schema subset: flat object, required fields, no extra properties, boun
 
 ## Limitations
 
-Local policy and fixture files are trusted configuration; this is not a security boundary for arbitrary processes. No real MCP processes, networking, model calls, authentication, credentials or writes. Tool annotations are not proof of a safe action. No approval issuer or override option exists. External actions are always blocked. The CLI reads operator-specified local files; never provide credentials or personal records. SHA-256 fingerprints detect changed inputs, not identities, permission or confidentiality. Mock results do not prove live connectivity.
+Local policy and fixture files are trusted configuration; this is not a security boundary for arbitrary processes. No real MCP processes, networking, model calls, authentication, credentials or external writes. Only `audit --output` creates a local report. Tool annotations are not proof of a safe action. No approval issuer or override option exists. External actions are always blocked. The CLI reads operator-specified local files; never provide credentials or personal records. SHA-256 fingerprints detect changed inputs, not identities, permission or confidentiality. Mock results do not prove live connectivity.
 
 ## Attribution and license
 

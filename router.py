@@ -278,6 +278,29 @@ def execute_mock(request,policy,catalog,dataset):
     result["results"]=values
     return result
 
+def audit_record(result):
+    """Project an execute_mock result onto a fixed set of decision fields."""
+    compiled = result["plan"]
+    fields = ("id", "capability", "status", "provider", "reason")
+    record = {
+        "mode": result["mode"],
+        "status": result["status"],
+        "plan_id": compiled["plan_id"],
+        "steps": [{key: step[key] for key in fields} for step in compiled["steps"]],
+    }
+    if "reason" in result:
+        record["reason"] = result["reason"]
+    return record
+
+
+def demo(policy, catalog):
+    dataset = load_json(ROOT / "fixtures" / "mock_data.json")
+    examples = ROOT / "examples"
+    read = execute_mock(load_json(examples / "read-request.json"), policy, catalog, dataset)
+    blocked = execute_mock(load_json(examples / "approval-request.json"), policy, catalog, dataset)
+    return {"read": audit_record(read), "blocked": audit_record(blocked)}
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description="Offline multi-MCP planning and mock adapter harness")
     parser.add_argument("--policy",type=Path,default=ROOT/"fixtures"/"policy.json")
@@ -288,15 +311,26 @@ def main(argv=None):
     suggest_parser.add_argument("query")
     plan_parser=sub.add_parser("plan",help="Dry-run an explicit capability request")
     plan_parser.add_argument("request",type=Path)
-    run_parser=sub.add_parser("run",help="Run read-only synthetic fixtures; no real MCP")
-    run_parser.add_argument("request",type=Path)
-    run_parser.add_argument("--dataset",type=Path,default=ROOT/"fixtures"/"mock_data.json")
+    sub.add_parser("demo", help="Show audit summaries for both bundled examples")
+    run_parser = sub.add_parser("run", help="Run read-only synthetic fixtures; no real MCP")
+    audit_parser = sub.add_parser("audit", help="Run a mock batch and show only decision metadata")
+    for command in (run_parser, audit_parser):
+        command.add_argument("request", type=Path)
+        command.add_argument("--dataset", type=Path, default=ROOT/"fixtures"/"mock_data.json")
+    audit_parser.add_argument("--output", type=Path, help="Also create a new local JSON file")
     args=parser.parse_args(argv)
     try:
         if args.command=="discover":
             result={"status":"catalog_loaded","tools":discover(load_json(args.catalog))}
         elif args.command=="suggest":
             result=suggest(args.query,load_json(args.policy))
+        elif args.command == "demo":
+            summaries = demo(load_json(args.policy), load_json(args.catalog))
+            print(json.dumps(summaries, indent=2, sort_keys=True))
+            if (summaries["read"]["status"] == "completed_mock"
+                    and summaries["blocked"]["status"] == "approval_required"):
+                return 0
+            return 2
         else:
             request=load_json(args.request)
             policy=load_json(args.policy)
@@ -305,7 +339,13 @@ def main(argv=None):
                 result=plan(request,policy,catalog)
             else:
                 result=execute_mock(request,policy,catalog,load_json(args.dataset))
-        print(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True))
+                if args.command == "audit":
+                    result = audit_record(result)
+        rendered = json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True)
+        if args.command == "audit" and args.output is not None:
+            with args.output.open("x", encoding="utf-8", newline="\n") as output:
+                output.write(rendered + "\n")
+        print(rendered)
         return 0 if result["status"] in {"catalog_loaded","suggested","mock_ready","completed_mock"} else 2
     except (OSError,UnicodeError,ValueError,TypeError,RecursionError):
         # Do not echo raw requests, paths or possible private values to logs.

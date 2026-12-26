@@ -28,6 +28,22 @@ python -X utf8 -m unittest discover -s tests -v
 
 Okuma örneği 4 kurgusal sonuç (çıkış 0), onay örneği 0 sonuç (çıkış 2). Gerçek yerel test çıktıları: [okuma](examples/read-result.json), [engellenen](examples/blocked-result.json).
 
+## v0.2 çevrimdışı demo ve JSON denetim kaydı
+
+```sh
+python -X utf8 router.py demo
+python -X utf8 router.py audit examples/read-request.json --output read-audit.json
+python -X utf8 router.py audit examples/approval-request.json --output blocked-audit.json
+```
+
+Paketle gelen örneklerde `demo` iki özeti de gösterir. Okuma grubu `completed_mock`, karma grup `approval_required` durumunu döndürdüğünde çıkış kodu 0 olur. Ayrı `audit` komutları `run` ile aynı kontrolleri uygular ve sırasıyla 0 ve 2 koduyla çıkar. Adım durumları planlama kararını gösterir. Engellenen gruptaki `mock_ready` okuma adımı bile çalışmaz.
+
+Yalnızca standart çıktı için `--output` seçeneğini kaldırın. Bu seçenek, engellenen kararlar dahil, özeti ayrıca yeni bir yerel UTF-8 JSON dosyasına yazar. Her çalıştırmada yeni bir dosya adı kullanın. Dosya zaten varsa veya girdi geçersizse standart hata akışına `invalid_input` yazılır ve çıkış kodu 2 olur.
+
+Özet, grup durumunu, varsa çalıştırma hatasının nedenini, simülasyon modunu, plan parmak izini (`plan_id`) ve sırayla her adımın kimliğini, yeteneğini, durumunu, seçilen aracı (`sunucu::araç` veya `null`) ve karar nedenini içerir. Ham argümanlar, sonuç verileri ve aday izleri kayda girmez. Kurgusal kimlikler kullanın. Parmak izi yalnızca isteği, politikayı ve dizinlenmiş kataloğu kapsar. Tekrarlanan girdiler arasında bağlantı kurulabilir. Parmak izi onay sağlamaz.
+
+## Durum kodları
+
 | Durum | Anlam |
 |---|---|
 | suggested | Uzman önerildi, yetki verilmedi |
